@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LarisaM — WB Card Generator Pro | Noir Luxe</title>
+    <!-- Шрифты и иконки -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #0a0a0f;
+            color: #e0e0ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Неоновый градиентный фон с параллакс-эффектом */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(127, 90, 240, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(44, 181, 160, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(255, 70, 150, 0.1) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: -1;
+            animation: ambientGlow 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes ambientGlow {
+            0% { opacity: 0.5; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Параллакс-слои */
+        .parallax-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .layer-1 {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M10 10 L 90 10 L 50 90 Z" fill="none" stroke="%237f5af0" stroke-width="0.5"/><circle cx="30" cy="30" r="2" fill="%232cb5a0"/><circle cx="70" cy="70" r="3" fill="%237f5af0"/></svg>');
+            background-size: 100px 100px;
+            animation: moveLayer 40s linear infinite alternate;
+        }
+
+        .layer-2 {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.1"><rect x="20" y="20" width="10" height="10" fill="%23ff4696"/><rect x="150" y="150" width="20" height="20" fill="%232cb5a0" opacity="0.3"/></svg>');
+            background-size: 200px 200px;
+            animation: moveLayer 60s linear infinite alternate-reverse;
+        }
+
+        @keyframes moveLayer {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-20px, -20px) rotate(5deg); }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Неоновые текстовые эффекты */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(127, 90, 240, 0.8),
+                         0 0 20px rgba(127, 90, 240, 0.5),
+                         0 0 30px rgba(44, 181, 160, 0.3);
+        }
+
+        .glow {
+            transition: all 0.3s ease;
+        }
+
+        .glow:hover {
+            filter: drop-shadow(0 0 15px #7f5af0);
+        }
+
+        /* Стеклянные карточки (glassmorphism) */
+        .glass-card {
+            background: rgba(20, 20, 30, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(127, 90, 240, 0.3);
+            border-radius: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(127, 90, 240, 0.2) inset;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 45px rgba(127, 90, 240, 0.3), 0 0 0 2px #7f5af0 inset;
+            border-color: #2cb5a0;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7f5af0, #2cb5a0);
+            color: white;
+            box-shadow: 0 0 20px rgba(127, 90, 240, 0.6);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 30px #7f5af0, 0 0 40px #2cb5a0;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            background: rgba(20, 20, 30, 0.9);
+            color: #e0e0ff;
+            border: 1px solid #7f5af0;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-secondary:hover {
+            background: #7f5af0;
+            color: black;
+            box-shadow: 0 0 20px #7f5af0;
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff, #e0e0ff, #7f5af0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(127, 90, 240, 0.5);
+        }
+
+        h2 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #7f5af0, #2cb5a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(127, 90, 240, 0.3);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #7f5af0, #2cb5a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links a {
+            margin-left: 40px;
+            text-decoration: none;
+            color: #e0e0ff;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #7f5af0, #2cb5a0);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(127, 90, 240, 0.2);
+            backdrop-filter: blur(5px);
+            color: #2cb5a0;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-bottom: 30px;
+            border: 1px solid #7f5af0;
+            box-shadow: 0 0 15px rgba(127, 90, 240, 0.5);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            font-weight: 700;
+            font-size: 28px;
+            color: #fff;
+            text-shadow: 0 0 15px #7f5af0;
+        }
+
+        .stat-item span {
+            display: block;
+            font-weight: 400;
+            font-size: 14px;
+            color: #a0a0d0;
+        }
+
+        .hero-image {
+            background: rgba(30, 30, 45, 0.5);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid #7f5af0;
+            box-shadow: 0 0 60px rgba(127, 90, 240, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero-image i {
+            font-size: 160px;
+            color: #7f5af0;
+            filter: drop-shadow(0 0 30px #7f5af0);
+        }
+
+        /* Feature Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .feature-list li:hover {
+            background: rgba(127, 90, 240, 0.1);
+            transform: translateX(10px);
+        }
+
+        .feature-list li i {
+            color: #2cb5a0;
+            font-size: 22px;
+            filter: drop-shadow(0 0 8px #2cb5a0);
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .step {
+            background: rgba(20, 20, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(127, 90, 240, 0.3);
+            border-radius: 30px;
+            padding: 35px 20px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #7f5af0, #2cb5a0, #ff4696, #7f5af0);
+            border-radius: 30px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+        }
+
+        .step:hover::before {
+            opacity: 0.5;
+        }
+
+        .step:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(127, 90, 240, 0.5);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #7f5af0, #2cb5a0);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 24px;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 30px #7f5af0;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: rgba(20, 20, 30, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(127, 90, 240, 0.3);
+            border-radius: 40px;
+            padding: 40px 30px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(127,90,240,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .pricing-card:hover::after {
+            opacity: 1;
+        }
+
+        .pricing-name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px currentColor;
+        }
+
+        .pricing-feature {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(127, 90, 240, 0.2);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .pricing-feature i.fa-check { color: #2cb5a0; filter: drop-shadow(0 0 5px #2cb5a0); }
+        .pricing-feature i.fa-minus { color: #ff4696; filter: drop-shadow(0 0 5px #ff4696); }
+
+        /* Why grid */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .why-item {
+            background: rgba(20, 20, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(127, 90, 240, 0.3);
+            border-radius: 30px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .why-item:hover {
+            border-color: #2cb5a0;
+            box-shadow: 0 0 40px #7f5af0;
+            transform: rotate(1deg) scale(1.02);
+        }
+
+        .why-item i {
+            font-size: 48px;
+            color: #7f5af0;
+            filter: drop-shadow(0 0 20px #7f5af0);
+            margin-bottom: 20px;
+        }
+
+        /* Contact */
+        .contact-block {
+            background: rgba(20, 20, 30, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid #7f5af0;
+            border-radius: 60px;
+            padding: 80px;
+            text-align: center;
+            box-shadow: 0 0 80px rgba(127, 90, 240, 0.3);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 40px 0;
+            font-size: 22px;
+        }
+
+        .contact-links a {
+            text-decoration: none;
+            color: #e0e0ff;
+            transition: 0.3s;
+            padding: 15px 30px;
+            border-radius: 50px;
+            background: rgba(127, 90, 240, 0.1);
+            border: 1px solid #7f5af0;
+        }
+
+        .contact-links a:hover {
+            background: #7f5af0;
+            color: black;
+            box-shadow: 0 0 30px #7f5af0;
+            transform: scale(1.1);
+        }
+
+        /* Анимация появления при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            h1 { font-size: 40px; }
+            h2 { font-size: 32px; }
+            .hero-grid, .grid-2, .steps, .pricing-grid, .why-grid { grid-template-columns: 1fr; }
+            .contact-links { flex-direction: column; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Параллакс слои -->
+    <div class="parallax-layer layer-1" id="layer1"></div>
+    <div class="parallax-layer layer-2" id="layer2"></div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-bolt"></i> LarisaM — WB Card Generator Pro
+            </div>
+            <div class="nav-links">
+                <a href="#pricing">Тарифы</a>
+                <a href="#contact">Контакты</a>
+                <a href="#" class="btn-secondary" style="padding: 10px 25px;">Войти</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero с параллаксом -->
+        <section class="hero section">
+            <div class="container hero-grid">
+                <div class="reveal">
+                    <span class="hero-badge"><i class="fas fa-robot"></i> AI-сервис для Wildberries</span>
+                    <h1>Карточки WB, которые продают — без дизайнера, без переплат, за минуты</h1>
+                    <p style="font-size: 18px; color: #b0b0ff; margin: 30px 0;">AI-сервис, который делает карточки Wildberries за вас — быстро, красиво, с ростом продаж.</p>
+                    <a href="#how" class="btn btn-primary">Попробовать бесплатно <i class="fas fa-arrow-right"></i></a>
+                    <div class="hero-stats">
+                        <div class="stat-item">2 мин <span>на карточку</span></div>
+                        <div class="stat-item">−80% <span>расходов</span></div>
+                        <div class="stat-item">↑ 35% <span>конверсия</span></div>
+                    </div>
+                </div>
+                <div class="hero-image reveal">
+                    <i class="fas fa-cube"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Проблема и Решение -->
+        <section class="section">
+            <div class="container grid-2">
+                <div class="glass-card p-4 reveal" style="padding: 50px;">
+                    <h3 style="font-size: 32px; color: #ff4696; margin-bottom: 20px;"><i class="fas fa-exclamation-triangle"></i> Проблема</h3>
+                    <p style="color: #c0c0ff;">Вы тратите часы на оформление каждого товара. Фото без фона, SEO-описания, требования WB — всё это отнимает время и деньги. Без грамотной карточки товар теряется среди конкурентов. А нанимать дизайнера на каждый SKU — дорого и долго.</p>
+                </div>
+                <div class="glass-card p-4 reveal" style="padding: 50px;">
+                    <h3 style="font-size: 32px; color: #2cb5a0; margin-bottom: 20px;"><i class="fas fa-magic"></i> Решение</h3>
+                    <p style="color: #c0c0ff;"><strong>WB Card Generator Pro</strong> — это AI-приложение, которое автоматически создаёт готовые карточки товаров для Wildberries: продающие изображения, SEO-тексты и оформление, соответствующее всем требованиям площадки. Работает через GPTs — открываете по ссылке и сразу начинаете.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Что входит -->
+        <section class="section">
+            <div class="container">
+                <h2 class="reveal">⚡ Что входит</h2>
+                <div class="grid-2 reveal">
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Генерация продающих изображений карточки</li>
+                        <li><i class="fas fa-check-circle"></i> Удаление и замена фона на фото товара</li>
+                        <li><i class="fas fa-check-circle"></i> Автоматическое написание SEO-описаний</li>
+                        <li><i class="fas fa-check-circle"></i> A/B-тест главного фото</li>
+                    </ul>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Аудит карточки на соответствие требованиям WB</li>
+                        <li><i class="fas fa-check-circle"></i> Массовая обработка товаров</li>
+                        <li><i class="fas fa-check-circle"></i> Экономия до 80% на дизайнере</li>
+                        <li><i class="fas fa-check-circle"></i> Рост конверсии за счёт качественных материалов</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Как работает -->
+        <section id="how" class="section">
+            <div class="container">
+                <h2 class="reveal">🔮 Как это работает</h2>
+                <div class="steps">
+                    <div class="step reveal"><div class="step-number">1</div><h4>Откройте</h4><p>приложение WB Card Generator Pro в GPTs по ссылке.</p></div>
+                    <div class="step reveal"><div class="step-number">2</div><h4>Загрузите</h4><p>фото товара и укажите категорию.</p></div>
+                    <div class="step reveal"><div class="step-number">3</div><h4>AI создаёт</h4><p>изображения, тексты и рекомендации.</p></div>
+                    <div class="step reveal"><div class="step-number">4</div><h4>Скачайте</h4><p>готовую карточку и загрузите на Wildberries.</p></div>
+                </div>
+                <div class="text-center reveal" style="text-align: center; margin-top: 50px;">
+                    <a href="#" class="btn btn-primary" style="font-size: 22px; padding: 20px 50px;">▶ ОТКРЫТЬ WB CARD GENERATOR PRO</a>
+                    <p style="margin-top: 20px; color: #7f5af0;">🔗 Приложение открывается в GPTs по ссылке</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Тарифы -->
+        <section id="pricing" class="section">
+            <div class="container">
+                <h2 class="reveal">💰 Тарифы</h2>
+                <p class="reveal" style="margin-bottom: 40px;">Выберите план под свои задачи. Точные цены — по запросу.</p>
+                <div class="pricing-grid">
+                    <!-- Базовый -->
+                    <div class="pricing-card reveal">
+                        <div class="pricing-name" style="color: #2cb5a0;">БАЗОВЫЙ</div>
+                        <div class="pricing-feature"><span>Карточек в месяц</span> <strong>до 20</strong></div>
+                        <div class="pricing-feature"><span>Генерация изображений</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>SEO-описания</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>Удаление фона</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>A/B-тест фото</span> <i class="fas fa-minus"></i></div>
+                        <div class="pricing-feature"><span>Аудит карточки WB</span> <i class="fas fa-minus"></i></div>
+                        <div class="pricing-feature"><span>Массовая обработка</span> <i class="fas fa-minus"></i></div>
+                        <div class="pricing-feature"><span>Персональная поддержка</span> <i class="fas fa-minus"></i></div>
+                        <div class="price-request" style="margin-top: 20px; padding: 15px; background: rgba(44,181,160,0.2); border-radius: 30px;">Цена по запросу</div>
+                    </div>
+                    <!-- Стандарт -->
+                    <div class="pricing-card reveal">
+                        <div class="pricing-name" style="color: #4a7df0;">СТАНДАРТ</div>
+                        <div class="pricing-feature"><span>Карточек в месяц</span> <strong>до 100</strong></div>
+                        <div class="pricing-feature"><span>Генерация изображений</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>SEO-описания</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>Удаление фона</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>A/B-тест фото</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>Аудит карточки WB</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>Массовая обработка</span> <i class="fas fa-minus"></i></div>
+                        <div class="pricing-feature"><span>Персональная поддержка</span> <i class="fas fa-minus"></i></div>
+                        <div class="price-request" style="margin-top: 20px; padding: 15px; background: rgba(74,125,240,0.2); border-radius: 30px;">Цена по запросу</div>
+                    </div>
+                    <!-- Продвинутый -->
+                    <div class="pricing-card reveal">
+                        <div class="pricing-name" style="color: #7f5af0;">ПРОДВИНУТЫЙ</div>
+                        <div class="pricing-feature"><span>Карточек в месяц</span> <strong>безлимит</strong></div>
+                        <div class="pricing-feature"><span>Генерация изображений</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>SEO-описания</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>Удаление фона</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>A/B-тест фото</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>Аудит карточки WB</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>Массовая обработка</span> <i class="fas fa-check"></i></div>
+                        <div class="pricing-feature"><span>Персональная поддержка</span> <i class="fas fa-check"></i></div>
+                        <div class="price-request" style="margin-top: 20px; padding: 15px; background: rgba(127,90,240,0.2); border-radius: 30px;">Цена по запросу</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Почему мы -->
+        <section class="section">
+            <div class="container">
+                <h2 class="reveal">✨ Почему мы</h2>
+                <div class="why-grid">
+                    <div class="why-item reveal"><i class="fas fa-bolt"></i><h4>Работает сразу</h4><p>Не нужно ничего устанавливать — открываете по ссылке в GPTs.</p></div>
+                    <div class="why-item reveal"><i class="fab fa-wildberries"></i><h4>Заточено под WB</h4><p>Все требования площадки учтены, аудит встроен.</p></div>
+                    <div class="why-item reveal"><i class="fas fa-brain"></i><h4>AI за вас</h4><p>Не нужен дизайнер, копирайтер или Photoshop.</p></div>
+                    <div class="why-item reveal"><i class="fas fa-chart-line"></i><h4>Масштабируется</h4><p>Подходит и продавцу с 5 товарами, и агентству с сотнями SKU.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Индивидуальный AI-помощник -->
+        <section class="section">
+            <div class="container">
+                <div class="glass-card reveal" style="padding: 60px; text-align: center;">
+                    <h3 style="font-size: 42px; margin-bottom: 20px;">🚀 Хотите больше, чем генератор карточек?</h3>
+                    <p style="font-size: 20px; max-width: 800px; margin: 0 auto 30px;">Мы разработаем персональное AI-приложение для вашего бизнеса — отдельный помощник на вашем сайте, настроенный под ваши задачи: от обработки заказов до общения с клиентами. Напишите нам — обсудим ваш проект.</p>
+                    <a href="#contact" class="btn btn-secondary">Заказать разработку</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="contact-block reveal">
+                    <h2 style="font-size: 56px; margin-bottom: 20px;">Следующий шаг</h2>
+                    <p style="font-size: 24px;">Напишите нам прямо сейчас</p>
+                    <div class="contact-links">
+                        <a href="mailto:semiramida7@bk.ru"><i class="fas fa-envelope"></i> semiramida7@bk.ru</a>
+                        <a href="#"><i class="fab fa-telegram"></i> @loraphotoai</a>
+                    </div>
+                    <div style="margin-top: 40px;">
+                        <a href="#" class="btn btn-primary" style="margin-right: 20px;">Получить доступ</a>
+                        <a href="#" class="btn btn-secondary">Обсудить проект</a>
+                    </div>
+                    <div style="margin-top: 60px; color: #6f6fa0;">
+                        © 2026 LarisaM. Сделано с помощью ИИ
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Скрипт для параллакса и анимации появления -->
+    <script>
+        // Параллакс эффект при движении мыши
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            const layer1 = document.getElementById('layer1');
+            const layer2 = document.getElementById('layer2');
+            
+            if (layer1 && layer2) {
+                layer1.style.transform = `translate(${mouseX * 20}px, ${mouseY * 20}px)`;
+                layer2.style.transform = `translate(${-mouseX * 30}px, ${-mouseY * 30}px)`;
+            }
+        });
+
+        // Анимация появления при скролле
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', reveal);
+        window.addEventListener('load', reveal);
+    </script>
+</body>
+</html>
